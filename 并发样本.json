@@ -1,0 +1,218 @@
+[
+  {
+    "at": 0,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "task_started",
+    "log": true
+  },
+  {
+    "at": 326,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "task_started",
+    "log": true
+  },
+  {
+    "at": 1034,
+    "session": "甲",
+    "turn": null,
+    "event": "SessionStart",
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "source",
+      "transcript_path"
+    ]
+  },
+  {
+    "at": 1349,
+    "session": "乙",
+    "turn": null,
+    "event": "SessionStart",
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "source",
+      "transcript_path"
+    ]
+  },
+  {
+    "at": 2470,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "AgentMessage",
+    "log": true
+  },
+  {
+    "at": 2809,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "AgentMessage",
+    "log": true
+  },
+  {
+    "at": 3571,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "PreToolUse",
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 3908,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "PreToolUse",
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 10233,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "CommandExecution",
+    "log": true
+  },
+  {
+    "at": 10531,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "PostToolUse",
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_response",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 11425,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "AgentMessage",
+    "log": true
+  },
+  {
+    "at": 11714,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "Stop",
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 11756,
+    "session": "乙",
+    "turn": "乙轮",
+    "event": "task_complete",
+    "log": true
+  },
+  {
+    "at": 31929,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "CommandExecution",
+    "log": true
+  },
+  {
+    "at": 32217,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "PostToolUse",
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_response",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 33003,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "AgentMessage",
+    "log": true
+  },
+  {
+    "at": 33271,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "Stop",
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 33325,
+    "session": "甲",
+    "turn": "甲轮",
+    "event": "task_complete",
+    "log": true
+  }
+]

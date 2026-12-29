@@ -1,0 +1,14 @@
+# 本机数据不纳入版本控制
+.codex/
+.env*
+node_modules/
+*.sqlite*
+*.jsonl
+*.log
+*.tmp
+单窗口/
+事件/
+工时.json
+当前.json
+桌面快照.json
+对照.txt

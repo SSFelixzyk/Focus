@@ -1,0 +1,447 @@
+[
+  {
+    "at": 39,
+    "session": "审批",
+    "event": "active",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 43,
+    "session": "父任务",
+    "event": "active",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 54,
+    "session": "回复",
+    "event": "active",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 729,
+    "event": "SessionStart",
+    "session": "父任务",
+    "turn": null,
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "source",
+      "transcript_path"
+    ]
+  },
+  {
+    "at": 875,
+    "event": "SessionStart",
+    "session": "审批",
+    "turn": null,
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "source",
+      "transcript_path"
+    ]
+  },
+  {
+    "at": 1128,
+    "event": "UserPromptSubmit",
+    "session": "父任务",
+    "turn": "父任务轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "prompt",
+      "session_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 1206,
+    "event": "SessionStart",
+    "session": "回复",
+    "turn": null,
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "source",
+      "transcript_path"
+    ]
+  },
+  {
+    "at": 1323,
+    "event": "UserPromptSubmit",
+    "session": "审批",
+    "turn": "审批轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "prompt",
+      "session_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 1446,
+    "event": "PreToolUse",
+    "session": "父任务",
+    "turn": "父任务轮",
+    "agent": null,
+    "tool": "collaborationspawn_agent",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "session": "父任务",
+    "agent": "子任务",
+    "at": 1501,
+    "runtime": true,
+    "event": "idle",
+    "turn": null
+  },
+  {
+    "session": "父任务",
+    "agent": "子任务",
+    "at": 1512,
+    "runtime": true,
+    "event": "active",
+    "turn": null
+  },
+  {
+    "at": 1637,
+    "event": "PreToolUse",
+    "session": "审批",
+    "turn": "审批轮",
+    "agent": null,
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 1637,
+    "event": "UserPromptSubmit",
+    "session": "回复",
+    "turn": "回复轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "prompt",
+      "session_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 1769,
+    "event": "PostToolUse",
+    "session": "父任务",
+    "turn": "父任务轮",
+    "agent": null,
+    "tool": "collaborationspawn_agent",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_response",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 2010,
+    "event": "PreToolUse",
+    "session": "回复",
+    "turn": "回复轮",
+    "agent": null,
+    "tool": "request_user_input",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 2027,
+    "event": "PermissionRequest",
+    "session": "审批",
+    "turn": "审批轮",
+    "agent": null,
+    "tool": "Bash",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 2042,
+    "session": "回复",
+    "event": "waitingOnUserInput",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 2042,
+    "session": "回复",
+    "event": "item/tool/requestUserInput",
+    "runtime": true,
+    "blocking": false,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 2060,
+    "session": "审批",
+    "event": "waitingOnApproval",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 2060,
+    "session": "审批",
+    "event": "item/commandExecution/requestApproval",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 3070,
+    "event": "SubagentStart",
+    "session": "父任务",
+    "turn": "子轮",
+    "agent": "子任务",
+    "tool": null,
+    "fields": [
+      "agent_id",
+      "agent_type",
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 3248,
+    "session": "回复",
+    "event": "active",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 3265,
+    "session": "审批",
+    "event": "active",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 3521,
+    "event": "PostToolUse",
+    "session": "回复",
+    "turn": "回复轮",
+    "agent": null,
+    "tool": "request_user_input",
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "model",
+      "permission_mode",
+      "session_id",
+      "tool_input",
+      "tool_name",
+      "tool_response",
+      "tool_use_id",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 3655,
+    "event": "SubagentStop",
+    "session": "父任务",
+    "turn": "子轮",
+    "agent": "子任务",
+    "tool": null,
+    "fields": [
+      "agent_id",
+      "agent_transcript_path",
+      "agent_type",
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 4983,
+    "event": "Stop",
+    "session": "审批",
+    "turn": "审批轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 5100,
+    "event": "Stop",
+    "session": "回复",
+    "turn": "回复轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "session": "父任务",
+    "agent": "子任务",
+    "at": 5870,
+    "runtime": true,
+    "event": "idle",
+    "turn": null
+  },
+  {
+    "at": 7019,
+    "session": "审批",
+    "event": "idle",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 7352,
+    "session": "回复",
+    "event": "idle",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  },
+  {
+    "at": 7595,
+    "event": "Stop",
+    "session": "父任务",
+    "turn": "父任务轮",
+    "agent": null,
+    "tool": null,
+    "fields": [
+      "cwd",
+      "hook_event_name",
+      "last_assistant_message",
+      "model",
+      "permission_mode",
+      "session_id",
+      "stop_hook_active",
+      "transcript_path",
+      "turn_id"
+    ]
+  },
+  {
+    "at": 7639,
+    "session": "父任务",
+    "event": "idle",
+    "runtime": true,
+    "turn": null,
+    "agent": null
+  }
+]

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>focus · 线程观察</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#212e29;font:14px/1.6 "Microsoft YaHei UI",sans-serif}main{max-width:800px;margin:auto;padding:24px 18px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}b{font-size:24px;letter-spacing:-1px}b:before{content:'◉';color:#178263;margin-right:7px}small,time,summary{color:#65726c;font-size:12px}h2{font-size:14px;margin:22px 0 10px}section{border:1px solid #dce2dc;border-radius:14px;background:white;overflow:hidden}article{padding:14px;border-bottom:1px solid #e9ede9}article:last-child{border:0}a{color:#126452;text-decoration:none;font-weight:600}code,time{font-family:Consolas,monospace}#status{color:#127759;background:#e1efe8;border-radius:18px;padding:4px 10px;font-size:12px}#hint{background:#fff1d4;color:#785718;padding:12px;border-radius:12px;margin:14px 0;font-size:13px}.track{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;gap:8px}.track div{padding:8px 10px;background:#f4f6f3;border-radius:9px}.live{color:#007358}.muted{color:#78827e}button,select{color:inherit;background:white;border:1px solid #dce2dc;padding:6px 9px;border-radius:8px;cursor:pointer;max-width:100%}summary{cursor:pointer;overflow-wrap:anywhere}details{font-size:12px;overflow-wrap:anywhere;color:#627269}#events article{padding:10px 14px}p{font-size:12px;color:#65726c}strong{font-size:13px}.badge{font-size:11px;color:#146954;background:#e5f4ec;border-radius:5px;padding:2px 5px;margin-right:5px}.log{background:#eeeefa;color:#57518a}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:16px 0}.stats strong{display:block;font-size:21px}.stats small{display:block}.pane h2{margin:8px 0}.pane article{padding:12px 14px}.pane input{padding:8px;border:1px solid #dce2dc;border-radius:8px;width:100%;margin:8px 0}.pane a,.pane strong{overflow-wrap:anywhere}.pane small{overflow-wrap:anywhere}.attention{background:#fff1d4;color:#7a4a08}.pane .row{gap:4px}.flag{font-size:12px;padding:1px 7px;border-radius:6px;background:#e5f4ec;color:#146954}.notice{background:#ebefea;padding:9px 12px;border-radius:9px;color:#42564c} [hidden]{display:none!important}</style>
+<main><header><a href="/">← 返回专注</a><span id="status">连接本机…</span></header>
+<div style="margin-top:14px"><select id="mode" aria-label="观察模式"><option value="">跨项目观察</option><option value="detail">本仓库事件明细</option><option value="0">实测回放 · 第 6 秒 · 同时执行</option><option value="1">实测回放 · 第 15 秒 · 乙已结束</option><option value="2">实测回放 · 第 34 秒 · 全部结束</option><option value="3">隔离实测 · 等待审批与回答</option><option value="4">隔离实测 · 两项已解除</option><option value="5">隔离实测 · 子任务运行中</option><option value="6">隔离实测 · 子任务结束，父任务继续</option></select></div><div id="work" class="pane"><div class="stats" id="stats"></div><p id="limits" class="notice"></p><div class="row"><h2>工作线程</h2><select id="scope" aria-label="筛选工作线程"><option value="main">本机主线程</option><option value="active">进行中与待核对</option><option value="child">子任务</option><option value="cloud">云端快照</option><option value="all">全部来源</option></select></div><input id="search" type="search" aria-label="搜索项目或线程" placeholder="搜索项目、线程名或编号"><small id="matches"></small><section id="board"></section></div><div id="detail"><div id="hint" hidden></div>
+<div class="row"><h2 id="title">线程观察</h2><small id="count"></small></div>
+<section id="cards"></section>
+<p>实时提醒请回原对话核对。停止不代表成功，也不代表必须回复。超过 5 分钟没有新信号的活动状态会标为过期。</p>
+<div class="row"><h2>最近事件</h2><div><select id="filter" aria-label="筛选来源"><option value="">全部来源</option><option>Hook</option><option>记录</option><option>运行时</option></select> <button id="pause">暂停</button></div></div>
+<section id="events"></section><p>只在本机展示 · 时间为本地时间 · 点击线程编号返回对话</p></div></main>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const demo=()=>/^\d+$/.test($('mode').value)
+const clock=t=>demo()?'+'+(t/1000).toFixed(2)+' 秒':new Date(t).toLocaleTimeString('zh-CN',{hour12:false})
+const short=s=>esc(s?.slice(-8))
+const track=(name,t)=>'<div><small>'+name+' · '+(t?clock(t.at):'—')+'</small><br><strong class="'+(!t||t.end||t.state==='信号过期'?'muted':'live')+'">'+esc(t?.state||'暂无信号')+'</strong></div>'
+let paused=false,last='',current
+function board(s){
+  const {rows,at,error}=s.overview
+  const main=rows.filter(x=>x.local&&!x.child)
+  const stat=(n,t)=>'<div><strong>'+n+'</strong><small>'+t+'</small></div>'
+  $('stats').innerHTML=stat(main.length,'本机线程')+stat(new Set(main.map(x=>x.project)).size,'工作目录')+stat(rows.filter(x=>x.running).length,'进行中')+stat(rows.filter(x=>x.attention).length,'待查看')+stat(rows.filter(x=>!x.local).length,'云端快照')
+  $('limits').textContent=(error?'本机索引不可用，显示上次采样。':'本机轮次每 1.5 秒读取一次。')+(at?'等待标记和云端仅为 '+new Date(at).toLocaleString('zh-CN')+' 的快照。':'暂无桌面快照。')+' 其他项目不采集 Hook。没有提示也可能有待审批或提问。'
+  const q=$('search').value.trim().toLowerCase(),scope=$('scope').value
+  const data=rows.filter(x=>(scope==='main'?x.local&&!x.child||x.attention:scope==='active'?x.attention||x.running||x.oldRequest||x.stale:scope==='child'?x.child:scope==='cloud'?!x.local:true)&&[x.project,x.name,x.id].join(' ').toLowerCase().includes(q))
+  $('matches').textContent='显示 '+data.length+' 条 · 未读不等于需要介入'
+  const html=data.map(x=>{
+    const name=esc(x.name||'#'+short(x.id))
+    const tag=x.child?'子任务':x.local?'本机':'云端'
+    const title=x.local?'<a href="codex://threads/'+encodeURIComponent(x.parent||x.id)+'">'+name+' ↗</a>':'<strong>'+name+'</strong>'
+    const stamp=x.last?new Date(x.last).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'
+    return '<article class="'+(x.attention?'attention':'')+'"><div class="row"><small>'+tag+' · '+esc(x.project)+'</small><small>'+stamp+'</small></div><div>'+title+'</div><div class="row"><span class="'+(x.running?'flag':'muted')+'">'+esc(x.state)+'</span><small>桌面快照 · '+esc(x.sampled)+(x.unread?' · 未读':'')+'</small></div>'+(x.attention?'<strong>'+esc(x.attention)+'</strong>':x.oldRequest?'<small>历史请求，当前状态未知</small>':'')+'</article>'
+  }).join('')||'<article>没有匹配的线程</article>'
+  if(last!==html){$('board').innerHTML=html;last=html}
+}
+$('scope').onchange=$('search').oninput=()=>{if(current)board(current)}
+
+function draw(s){
+  $('status').textContent=(demo()?'实测回放  ':'● 本机在线  ')+clock(s.now)
+  const overview=$('mode').value===''
+  $('work').hidden=!overview;$('detail').hidden=overview
+  if(overview){current=s;board(s);return}
+  const data=JSON.stringify([s.list,s.history,$('filter').value])
+  if(data===last)return
+  last=data
+  const needs=s.list.filter(g=>g.attention)
+  $('hint').hidden=false
+  $('hint').textContent=(demo()?'回放数据 · ':'')+(needs.length?needs.length+' 项待查看，已排在前面':'未发现待介入信号，仍可能有未捕获的请求。')
+  $('title').textContent='线程 '+s.list.filter(x=>!x.agent).length+' · 子任务 '+s.list.filter(x=>x.agent).length
+  $('count').textContent=s.hooks+' 条 Hook 事件'
+  $('cards').innerHTML=s.list.map(g=>'<article><div class="row">'+(demo()?'<strong>测试线程 '+esc(g.agent||g.session)+'</strong>':'<a href="codex://threads/'+encodeURIComponent(g.session)+'">'+(g.agent?'子任务 '+short(g.agent)+' · ':'')+'#'+short(g.session)+' ↗</a>')+'<small>'+g.count+' 条事件</small></div>'+(g.attention?'<strong style="color:#925005">'+esc(g.attention)+'</strong>':'')+'<div class="track">'+track('Hook',g.tracks.Hook)+(g.tracks.运行时?track('隔离运行时',g.tracks.运行时):track('会话记录',g.tracks['记录']))+'</div></article>').join('')||'<article>等待第一条事件…</article>'
+  $('events').innerHTML=s.history.filter(r=>!$('filter').value||r.source===$('filter').value).slice(0,50).map(r=>'<article><div class="row"><span><span class="badge '+(r.log?'log':'')+'">'+r.source+'</span>'+esc(r.label)+' '+esc(r.tool)+'</span><time>'+clock(r.at)+'</time></div><details><summary>#'+short(r.session)+' · '+esc(r.event)+'</summary>轮次 '+esc(r.turn||'未知')+'<br>'+esc(r.fields?.join(' · ' )||'会话记录对照')+'</details></article>').join('')||'<article>暂无匹配事件</article>'
+}
+async function refresh(){if(paused)return;try{const mode=$('mode').value;const r=await fetch(demo()?'/sample':'/state');const s=await r.json();if(!paused&&mode===$('mode').value)draw(demo()?s[mode]:s)}catch{$('status').textContent='连接中断 · 显示旧数据'}}
+$('pause').onclick=()=>{paused=!paused;$('pause').textContent=paused?'继续':'暂停';if(paused)$('status').textContent='已暂停';else refresh()}
+$('mode').onchange=$('filter').onchange=()=>{last='';paused=false;$('pause').textContent='暂停';refresh()}
+refresh();setInterval(refresh,1500)
+</script></html>

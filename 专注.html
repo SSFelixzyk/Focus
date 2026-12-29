@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>focus · 单窗口</title>
+<style>
+:root{color-scheme:light;--bg:#f7f7f1;--card:#fffefa;--line:#e0e5db;--ink:#203b32;--quiet:#637569;--accent:#196249;--soft:#e4efe5;--warm:#9a541c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 'Microsoft YaHei UI',system-ui,sans-serif}
+main{padding:20px clamp(14px,5vw,30px) 26px;max-width:510px;margin:auto}header,footer,.bar,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{padding-bottom:14px;border-bottom:1px solid var(--line)}.logo{font:700 24px/1 system-ui;letter-spacing:-1px;display:flex;gap:8px;align-items:center}.logo svg{color:var(--accent)}nav{gap:14px}
+a,button,select{font:inherit;color:var(--accent);text-decoration:none;cursor:pointer}button,select{border:1px solid var(--line);border-radius:11px;background:var(--card);padding:9px 13px}button:hover,select:hover,a:hover{filter:brightness(.91);text-decoration:underline}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #7ebaa2}nav a,nav button,footer button{border:0;background:none;padding:3px 0;font-size:12px;color:var(--quiet)}.primary{background:var(--accent);color:white;border-color:transparent;font-weight:600}.hero{text-align:center;padding:17px 0}.dial{position:relative;width:clamp(164px,46vw,204px);aspect-ratio:1;margin:auto}.dial svg{width:100%;height:100%;display:block;overflow:visible}.face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center}#time{font:500 clamp(30px,8vw,38px)/1.3 'Segoe UI',system-ui,sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}#caption,small,footer,summary{font-size:12px;color:var(--quiet)}#goal{font-size:11px;color:var(--quiet);min-height:17px}#arc{stroke:var(--accent);transition:stroke-dashoffset .5s}h1{font-size:20px;letter-spacing:-.4px;margin:10px 0 4px}p{margin:0;overflow-wrap:anywhere}#note{color:var(--quiet);max-width:32em;font-size:13px;margin:auto}.actions{justify-content:center;margin-top:14px}.actions button{min-width:104px}
+section,aside{border:1px solid var(--line);border-radius:17px;padding:16px;background:var(--card);margin:0 0 12px}aside{background:var(--soft);border-color:transparent;margin-top:12px}h2{font-size:16px;line-height:1.5;margin:11px 0 5px;overflow-wrap:anywhere}#progress{color:var(--quiet);font-size:13px}.tag{display:inline-flex;align-items:center;gap:6px;background:var(--soft);color:var(--accent);border-radius:30px;font-size:12px;padding:3px 10px}.tag:before{content:'';width:6px;height:6px;border-radius:10px;background:currentColor}.next{margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}.next small{display:block;margin-bottom:4px}#thread{font-size:13px}.lower{margin-top:15px}.lower button{padding:0;border:0;background:none;font-size:13px}footer{padding:2px 2px 10px}.attention{--accent:#98521c;--soft:#faead7}.attention h1{color:var(--accent)}[hidden]{display:none!important}#options button{font-size:12px}#options p{margin:8px 0;font-size:12px;color:var(--quiet)}#options select{padding:4px 10px}#changes{margin:8px 0 0;padding-left:19px;font-size:13px;overflow-wrap:anywhere}#offline{text-align:center;color:var(--warm)}#settings{font-size:12px}#sensor{font-size:12px}#hint{color:var(--warm);font-size:12px}
+@media(prefers-color-scheme:dark){:root{--bg:#18201d;--card:#202c27;--ink:#e4ede5;--quiet:#a7baaf;--line:#35463d;--accent:#8bd5af;--soft:#263e33;--warm:#f6bb83}.primary{color:#17231e}.attention{--accent:#f5bf8d;--soft:#453529}}
+@media(max-height:610px){.dial{width:150px}.hero{padding:8px 0}main{padding-top:10px}#time{font-size:30px}}
+.hours{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;width:100%;padding:12px 15px;border-radius:15px;margin:0 0 12px}.hours span{display:grid;gap:1px}.hours b,.metric b{font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink)}.hours em{font-style:normal;font-size:12px}.hours:hover{text-decoration:none}.actions button[data-act="结束"]{color:var(--ink)}
+#calendar{padding-top:18px}#calendar section{padding:14px 10px}.months button{padding:4px 10px}.months strong{font-size:16px}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}.weekdays{margin:18px 0 8px;color:var(--quiet);font-size:12px}.grid button{display:grid;gap:2px;align-content:center;min-height:48px;border:1px solid transparent;border-radius:9px;padding:3px 0;background:none;font-size:13px;color:var(--ink);font-variant-numeric:tabular-nums}.grid button small{font:10px/1.3 Consolas,monospace;letter-spacing:-.5px}.grid button.out{opacity:.45}.grid button.recorded{background:var(--soft)}.grid button.today{border-color:var(--accent)}.grid button[aria-pressed=true]{background:var(--accent);color:var(--card);opacity:1}.grid button[aria-pressed=true] small{color:inherit}.metric{display:grid;gap:4px;margin:10px 0}.metric b{font-size:17px}.weekchart{height:90px;align-items:end;margin-top:12px}.weekchart div{display:grid;justify-items:center;gap:4px}.weekchart i{border-radius:5px 5px 2px 2px;width:65%;background:var(--line)}.weekchart .on i{background:var(--accent)}.weekchart .on small{color:var(--accent);font-weight:bold}#calendar p{font-size:12px;color:var(--quiet)}.months{flex-wrap:nowrap}#warning{color:var(--warm)}
+</style>
+<main>
+<header><div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="19" cy="6" r="3.6" fill="currentColor" stroke="var(--bg)" stroke-width="1.6"/></svg>focus</div><nav><button id="openCal" aria-expanded="false">日历</button><button id="settings" aria-expanded="false">设置</button><a href="/debug">调试 ↗</a></nav></header>
+<aside id="options" hidden><div class="bar"><label for="limit">多久后寻找休息机会</label><select id="limit"><option value="25">25 分钟</option><option value="50">50 分钟</option><option value="75">75 分钟</option></select></div><p>到时仍会等 Codex 判断可以离开。电脑空闲 2 分钟后暂停，满 5 分钟返回时重新计时。关闭所有 Codex 窗口约 10 秒或检测到系统休眠后自动停表，返回时手动开始。重置本轮不会清除累计工时。</p><button data-act="重置">重置本轮计时</button></aside>
+<p id="offline" role="status" hidden>本地服务暂时不可用，正在重连。</p>
+<p id="warning" role="alert" hidden>工时暂时无法保存，请保持服务运行。</p>
+<div id="calendar" hidden><section><div class="bar months"><button id="prev" aria-label="上个月">‹</button><strong id="month"></strong><button id="today">今天</button><button id="following" aria-label="下个月">›</button></div>
+<div class="grid weekdays"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div><div class="grid" id="dates"></div></section>
+<section><div class="bar"><div class="metric"><small id="dayLabel"></small><b id="selectedHours"></b></div><div class="metric"><small id="weekLabel"></small><b id="selectedWeek"></b></div></div><div class="grid weekchart" id="bars"></div></section>
+<p>点日期查看当天和所在周。格内为小时:分钟，横线表示没有记录。按本机时间统计，周一开始，休息和已识别的空闲不计入。</p></div>
+<div id="unbound" hidden><h2>还没有绑定对话</h2><p>在想要跟随的 Codex 对话中说「为这次对话启用 focus」。</p></div>
+<div id="view" hidden>
+<div class="hero">
+<div class="dial"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="93" stroke="var(--line)" fill="none" stroke-width="7"/><circle cx="100" cy="100" r="81" stroke="var(--quiet)" opacity=".45" fill="none" stroke-width="4" pathLength="60" stroke-dasharray=".09 .91"/><circle id="arc" cx="100" cy="100" r="93" stroke-width="7" fill="none" transform="rotate(-90 100 100)" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/></svg>
+<div class="face"><small id="caption"></small><div id="time"></div><div id="goal"></div></div></div>
+<h1 id="headline" aria-live="polite"></h1><p id="note"></p><div class="actions" id="actions"></div>
+</div>
+<button class="hours" id="stats"><span><small>今日工作</small><b id="dayTotal"></b></span><span><small>本周工作</small><b id="weekTotal"></b></span><em>日历 ›</em></button>
+<section id="taskCard"><div class="bar"><span class="tag" id="stage"></span><small id="stamp"></small></div>
+<h2 id="task"></h2><p id="progress"></p><ol id="changes" hidden></ol><div class="next"><small>接着做什么</small><p id="next"></p></div>
+<div class="bar lower"><a id="thread">回到原对话 ↗</a><button data-act="回顾" id="review">回顾进度</button></div></section>
+<footer><span id="sensor"></span><span>仅本机 · 单对话</span></footer><p id="hint"></p>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+const set=(id,text)=>$(id).textContent=text
+const clock=ms=>{const t=Math.max(0,Math.floor(ms/1000));return [Math.floor(t/3600),Math.floor(t/60)%60,t%60].slice(t<3600?1:0).map(n=>String(n).padStart(2,'0')).join(':')}
+let calOpen=false,chosen='',lastGrid=''
+function duration(ms){
+  const m=Math.floor(ms/60000)
+  return m>=60?Math.floor(m/60)+'小时'+(m%60?m%60+'分':''):m?m+'分钟':ms>0?Math.max(1,Math.floor(ms/1000))+'秒':'0分钟'
+}
+const dt=k=>new Date(k+'T12:00:00')
+const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const md=d=>(d.getMonth()+1)+'月'+d.getDate()+'日'
+const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
+function paintCalendar(hours){
+  if(!chosen)chosen=hours.today
+  const d=dt(chosen),y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1,12)
+  const weekStart=x=>shift(x,-((x.getDay()+6)%7))
+  const start=weekStart(first),monday=weekStart(d),sunday=shift(monday,6)
+  const values=Array.from({length:7},(_,i)=>hours.days[dateKey(shift(monday,i))]||0)
+  set('month',y+' 年 '+(m+1)+' 月')
+  set('dayLabel',md(d)+' · 当天')
+  set('selectedHours',duration(hours.days[chosen]||0))
+  set('weekLabel',md(monday)+' – '+md(sunday))
+  set('selectedWeek',duration(values.reduce((a,b)=>a+b,0)))
+  const offset=(first.getDay()+6)%7
+  const count=7*Math.ceil((offset+new Date(y,m+1,0).getDate())/7)
+  const cells=Array.from({length:count},(_,i)=>{
+    const day=shift(start,i),k=dateKey(day),ms=hours.days[k]||0,mins=Math.floor(ms/60000)
+    const label=ms?(mins?Math.floor(mins/60)+':'+String(mins%60).padStart(2,'0'):'<1分'):'—'
+    return {k,n:day.getDate(),label,out:day.getMonth()!==m}
+  })
+  const key=JSON.stringify([chosen,hours.today,cells])
+  if(lastGrid===key)return
+  lastGrid=key
+  const focus=document.activeElement?.dataset.date
+  $('dates').replaceChildren(...cells.map(x=>{
+    const btn=document.createElement('button'),time=document.createElement('small')
+    btn.className=[x.out?'out':'',x.k===hours.today?'today':'',x.label!=='—'?'recorded':''].join(' ')
+    btn.dataset.date=x.k
+    btn.setAttribute('aria-label',x.k+' '+(x.label==='—'?'无记录':x.label))
+    btn.setAttribute('aria-pressed',String(chosen===x.k))
+    time.textContent=x.label;btn.append(String(x.n),time)
+    return btn
+  }))
+  if(focus)$('dates').querySelector('[data-date="'+focus+'"]')?.focus({preventScroll:true})
+  const max=Math.max(60000,...values)
+  $('bars').replaceChildren(...values.map((ms,i)=>{
+    const el=document.createElement('div'),bar=document.createElement('i'),label=document.createElement('small')
+    const date=shift(monday,i)
+    if(dateKey(date)===chosen)el.className='on'
+    label.textContent='一二三四五六日'[i];bar.style.height=Math.max(3,ms/max*58)+'px'
+    el.title=md(date)+' '+duration(ms);el.setAttribute('aria-label',el.title)
+    el.append(bar,label);return el
+  }))
+}
+function toggleCalendar(){
+  if(!current)return
+  calOpen=!calOpen
+  $('calendar').hidden=!calOpen
+  $('options').hidden=true;$('settings').setAttribute('aria-expanded','false')
+  $('openCal').setAttribute('aria-expanded',String(calOpen))
+  set('openCal',calOpen?'返回专注':'日历')
+  chosen=current.hours.today
+  draw(current)
+  window.scrollTo(0,0)
+}
+$('openCal').onclick=$('stats').onclick=toggleCalendar
+$('dates').onclick=e=>{
+  const b=e.target.closest('button')
+  if(b){chosen=b.dataset.date;paintCalendar(current.hours)}
+}
+function monthMove(n){
+  const d=dt(chosen)
+  chosen=dateKey(new Date(d.getFullYear(),d.getMonth()+n,1,12))
+  paintCalendar(current.hours)
+}
+$('prev').onclick=()=>monthMove(-1)
+$('following').onclick=()=>monthMove(1)
+$('today').onclick=()=>{chosen=current.hours.today;paintCalendar(current.hours)}
+
+let current=null,sequence=0,lastActions=''
+function draw(d){
+  current=d
+  $('offline').hidden=true
+  $('view').hidden=!d.bound||calOpen
+  $('warning').hidden=!d.saveFailed
+  if(calOpen)paintCalendar(d.hours)
+  set('dayTotal',duration(d.hours.day));set('weekTotal',duration(d.hours.week))
+  $('unbound').hidden=d.bound||calOpen
+  $('settings').hidden=!d.bound||calOpen
+  if(!d.bound)return
+  const ended=d.mode==='结束'
+  $('taskCard').hidden=ended
+  const r=d.report,rest=d.mode==='休息',gone=d.mode==='离开',back=d.mode==='恢复',ask=d.mode==='介入',due=d.mode==='建议休息'
+  const elapsed=rest?d.now-d.rest:gone?d.now-d.away:d.elapsed
+  const remaining=300000-elapsed
+  const portion=Math.min(1,elapsed/(rest?300000:d.limit*60000))
+  $('arc').setAttribute('stroke-dashoffset',100-100*portion)
+  $('limit').value=String(d.limit)
+  document.body.classList.toggle('attention',ask)
+  set('caption',ended?'今日工作':rest?(remaining>0?'休息剩余':'已休息'):gone?'空闲时间':'本轮工作')
+  set('time',clock(rest&&remaining>0?remaining:elapsed))
+  set('goal',ended?'已保存 · 计时停止':rest?'放松一下':gone?'计时已暂停':d.limit+' 分钟后择机提醒')
+  let headline='继续专注',note='目前没有需要立刻处理的事。',buttons=[['休息','休息 5 分钟']]
+  if(ended){headline='工作已结束';note=(d.reason&&d.reason!=='手动结束'?d.reason+'，已自动停表。':'休息一下吧。')+'再次开始后，工时会接着累计。';buttons=[['开始','开始工作']]}
+  else if(rest||gone){
+    headline=rest?(remaining>0?'安心休息':'随时可以回来'):'暂时离开'
+    note=d.needs?'有一项决定等你，回来后再看。':'回来时会显示上次进度和下一步。'
+    buttons=[['回来','我回来了']]
+  }else if(ask){
+    headline='有件事需要你决定';note=r.next;buttons=[['继续','我知道了']]
+  }else if(back){
+    headline=d.back.elapsed?'欢迎回来':'工作回顾'
+    note=d.back.since?(d.back.elapsed<60000?'短暂休息后，':'离开约 '+Math.floor(d.back.elapsed/60000)+' 分钟。')+(d.changed.length?'下方是离开后的进展。':'下方是最近一次进展。'):'从这一步接着做。'
+    if(d.back.chat)note='这两轮对话间隔约 '+Math.floor(d.back.elapsed/60000)+' 分钟。'
+    buttons=[['继续','继续工作']]
+  }else if(due){
+    headline='现在适合起来走走';note=d.active?'Codex 还可以独立工作一段时间。':'这一阶段已收尾，不用立刻回复。'
+    buttons.push(['稍后','10 分钟后再看'])
+  }else if(d.now<d.snooze){headline='继续专注';note='暂缓休息提醒，还剩 '+clock(d.snooze-d.now)}
+  else if(d.due){headline='等一个合适的停顿';note='还没有明确的休息机会，先不打断你。'}
+  else if(d.safe){headline=d.active?'Codex 正在独立工作':'这一阶段已收尾';note='现在可以暂时离开，无需马上回复。'}
+  else if(!d.current){headline=d.active?'正在处理新任务':'等待新的进展';note='当前还没有新的休息判断。'}
+  else if(d.stage==='已中断'){headline='本轮未完成';note='请回到对话检查情况。'}
+  if(!ended)buttons.push(['结束','结束工作'])
+  set('headline',headline);set('note',note)
+  const key=JSON.stringify(buttons)
+  if(key!==lastActions){
+    $('actions').replaceChildren(...buttons.map(([act,text],i)=>{const b=document.createElement('button');b.dataset.act=act;b.textContent=text;b.className=i?'':'primary';return b}))
+    lastActions=key
+  }
+  set('stage',d.stage);set('stamp',r?(d.current?'更新于 ':'上次记录 ')+new Date(r.at).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'')
+  set('task',r?.task||'等待 Codex 报告任务')
+  set('progress',r?.progress||'收到进展后会在这里显示。')
+  set('next',r?.next||'继续在原对话中工作。')
+  const changes=back?[...(d.before?[d.before]:[]),...d.changed.slice(-3,-1)]:[]
+  $('changes').hidden=!changes.length
+  $('changes').replaceChildren(...changes.map(x=>{const li=document.createElement('li');li.textContent='此前 · '+x.progress;return li}))
+  $('thread').href='codex://threads/'+encodeURIComponent(d.id)
+  $('review').hidden=back||rest||gone||ask
+  set('sensor',ended?'已停止统计':!d.sensor?'检测不可用，请手动停表':d.windowOpen===false?'未检测到 Codex 窗口':d.windowOpen?'空闲与关窗检测已启用':'仅空闲检测可用')
+  set('hint',!ended&&!d.current&&r?'本轮还没有新报告，上次记录仅供回顾。':'')
+}
+async function refresh(action){
+  const seq=++sequence
+  try{
+    const res=await fetch('/focus',action?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:current.id,action})}:{})
+    if(!res.ok)throw Error()
+    const d=await res.json()
+    if(seq===sequence)draw(d)
+  }catch{if(seq===sequence)$('offline').hidden=false}
+}
+$('settings').onclick=()=>{$('options').hidden=!$('options').hidden;$('settings').setAttribute('aria-expanded',String(!$('options').hidden))}
+document.addEventListener('click',e=>{if(e.target.dataset.act)refresh(e.target.dataset.act)})
+$('limit').onchange=e=>refresh(Number(e.target.value))
+refresh();setInterval(()=>refresh(),1000)
+</script>
+</html>
